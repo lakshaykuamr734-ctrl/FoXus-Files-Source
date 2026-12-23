@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoXus — 2. Class Selection (Precision Dial)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8DEB75',
+        'on-primary': '#050D08',
+        'surface': '#050D08',
+        'on-surface': '#F5F7F4',
+        'surface-elevated': '#07140D',
+        'on-surface-elevated': '#F5F7F4',
+        'surface-card': '#0B1C12',
+        'on-surface-card': '#F5F7F4',
+        'surface-selected': '#122D1D',
+        'on-surface-selected': '#F5F7F4',
+        'secondary': '#17370F',
+        'on-secondary': '#C5EEB4',
+        'on-surface-muted': '#A4AF9C',
+        'on-surface-subtle': '#707A69',
+        'border-subtle': '#193223',
+        'border-muted': '#254833',
+        'emerald-deep': '#033900',
+        'emerald-mid': '#0B6E00',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .apple-emerald-bg {
+      background-color: #020803;
+      background-image:
+        radial-gradient(95% 40% at 50% 0%, rgba(20, 64, 18, 0.22) 0%, transparent 100%),
+        radial-gradient(100% 45% at 50% 100%, rgba(16, 76, 14, 0.36) 0%, rgba(3, 16, 5, 0.85) 68%, #020803 100%);
+    }
+    .glass-surface {
+      background: linear-gradient(145deg, rgba(14, 28, 18, 0.86) 0%, rgba(6, 16, 10, 0.90) 60%, rgba(10, 26, 14, 0.88) 100%);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.05), 0 16px 36px rgba(0, 0, 0, 0.52);
+    }
+    .glass-surface-active {
+      background: linear-gradient(145deg, rgba(20, 48, 24, 0.90) 0%, rgba(10, 32, 16, 0.94) 60%, rgba(6, 20, 10, 0.96) 100%);
+      backdrop-filter: blur(28px) saturate(175%);
+      -webkit-backdrop-filter: blur(28px) saturate(175%);
+      box-shadow: inset 0 1px 1px rgba(197, 238, 180, 0.45), 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+    .headline-gradient {
+      background: linear-gradient(180deg, #FFFFFF 0%, #D4DDD2 65%, #AEB9AC 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .headline-gradient-muted {
+      background: linear-gradient(180deg, #D8E0D6 0%, #98A696 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .cta-pill {
+      background: #FFFFFF;
+      color: #050D08;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .cta-action-orb {
+      background: linear-gradient(180deg, #A3F57A 0%, #64C832 58%, #47A71C 100%);
+      color: #FFFFFF;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65), 0 4px 14px rgba(92, 200, 44, 0.45);
+    }
+    .dial-outer-ring {
+      background: radial-gradient(circle at 50% 30%, rgba(22, 54, 28, 0.88) 0%, rgba(6, 16, 10, 0.95) 72%);
+      box-shadow:
+        inset 0 1px 2px rgba(197, 238, 180, 0.25),
+        inset 0 -12px 24px rgba(0, 0, 0, 0.65),
+        0 24px 54px rgba(0, 0, 0, 0.7);
+    }
+    .dial-sweep-ring {
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 0 10px rgba(141, 235, 117, 0.85));
+    }
+    .dial-tick-ring {
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(197, 238, 180, 0.36) 0deg 1.5deg,
+        transparent 1.5deg 15deg
+      );
+    }
+    @keyframes fluidGlowA {
+      0% { transform: translate3d(-38%, 6%, 0) scale(0.92); opacity: 0.72; }
+      50% { transform: translate3d(26%, -14%, 0) scale(1.22); opacity: 1; }
+      100% { transform: translate3d(-18%, 2%, 0) scale(1.04); opacity: 0.82; }
+    }
+    @keyframes fluidGlowB {
+      0% { transform: translate3d(34%, -4%, 0) scale(1.12); opacity: 0.68; }
+      50% { transform: translate3d(-30%, -18%, 0) scale(0.94); opacity: 0.96; }
+      100% { transform: translate3d(20%, 8%, 0) scale(1.18); opacity: 0.76; }
+    }
+    .fluid-orb-a {
+      background: radial-gradient(circle at 50% 50%, rgba(128, 240, 72, 0.85) 0%, rgba(56, 180, 34, 0.52) 42%, transparent 72%);
+      animation: fluidGlowA 6.5s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+    .fluid-orb-b {
+      background: radial-gradient(circle at 50% 50%, rgba(92, 224, 54, 0.78) 0%, rgba(28, 138, 24, 0.44) 46%, transparent 74%);
+      animation: fluidGlowB 8.5s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] w-full max-w-md mx-auto apple-emerald-bg flex flex-col justify-between relative overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Fluid Animated Green Glow Layer -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden z-0" aria-hidden="true">
+      <div class="fluid-orb-a absolute -bottom-24 left-1/2 -translate-x-1/2 w-[420px] h-[360px] rounded-full blur-2xl"></div>
+      <div class="fluid-orb-b absolute -bottom-16 left-1/2 -translate-x-1/2 w-[340px] h-[300px] rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Minimalist Floating Top Bar -->
+    <header class="pt-gutter-lg pb-gutter-sm px-page-margin flex items-center justify-between gap-gutter-md sticky top-0 z-20 bg-surface/80 backdrop-blur-md">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="w-10 h-10 rounded-full glass-surface border border-border-subtle text-on-surface inline-flex items-center justify-center transition duration-state-change ease-state-change hover:border-border-muted active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </button>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-surface border border-border-subtle">
+        <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+        <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">FoXus</span>
+        <span class="text-border-muted">·</span>
+        <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">02/04</span>
+      </div>
+
+      <span class="w-10" aria-hidden="true"></span>
+    </header>
+
+    <!-- Main Kinetic Dial Stage -->
+    <main class="relative z-10 flex-1 px-page-margin pt-gutter-sm pb-gutter-lg flex flex-col justify-between gap-gutter-lg">
+
+      <!-- Compact Headline -->
+      <div class="text-center flex flex-col gap-1">
+        <h1 class="font-headline text-headline-lg-mobile headline-gradient text-balance" data-design-text-token="headline-lg-mobile">
+          Lock in <span class="font-normal headline-gradient-muted">your class</span>
+        </h1>
+        <p class="font-body text-body-sm text-on-surface-muted text-balance" data-design-text-token="body-sm">
+          Tap the dial or scrub the ruler to preview your study track.
+        </p>
+      </div>
+
+      <!-- Centerpiece: Kinetic Orbital Precision Dial -->
+      <div class="flex flex-col items-center justify-center my-auto">
+        <button id="orbital-dial-btn" type="button" aria-label="Cycle selected class" class="relative w-[228px] h-[228px] rounded-full flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] transition-transform duration-state-change">
+          <!-- Rotating Rounded-Cap Glowing Emerald Arc -->
+          <svg id="dial-sweep" viewBox="0 0 228 228" class="dial-sweep-ring absolute inset-0 w-full h-full pointer-events-none" style="transform: rotate(180deg);" aria-hidden="true">
+            <circle cx="114" cy="114" r="108" fill="none" stroke="rgba(255, 255, 255, 0.08)" stroke-width="3"></circle>
+            <circle cx="114" cy="114" r="108" fill="none" stroke="#8DEB75" stroke-width="8" stroke-linecap="round" stroke-dasharray="155 524" opacity="0.5" style="filter: blur(4px);"></circle>
+            <circle cx="114" cy="114" r="108" fill="none" stroke="#A3F57A" stroke-width="4" stroke-linecap="round" stroke-dasharray="155 524"></circle>
+          </svg>
+
+          <!-- Precision Degree Tick Marks -->
+          <div class="dial-tick-ring absolute inset-2.5 rounded-full opacity-80" style="-webkit-mask-image: radial-gradient(circle, transparent 62%, black 63%, black 100%); mask-image: radial-gradient(circle, transparent 62%, black 63%, black 100%);" aria-hidden="true"></div>
+
+          <!-- Inner Glass Core -->
+          <div class="dial-outer-ring relative w-[184px] h-[184px] rounded-full border border-border-muted flex flex-col items-center justify-center gap-1 px-4">
+            <span id="dial-stage" class="font-mono text-mono-sm text-primary tracking-wide" data-design-text-token="mono-sm">Senior sec</span>
+            <span id="dial-number" class="font-headline text-[64px] leading-none font-bold headline-gradient tabular-nums tracking-tight">11</span>
+            <span id="dial-roman" class="font-label text-label-sm text-on-surface-muted tracking-wide" data-design-text-token="label-sm">Class XI · + Stream</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Live Track Blueprint Readout -->
+      <section aria-label="Selected class blueprint" class="glass-surface rounded-lg border border-border-subtle p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span id="blueprint-title" class="font-title text-title-md headline-gradient" data-design-text-token="title-md">Class 11 Blueprint</span>
+          <span id="blueprint-badge" class="px-2.5 py-0.5 rounded-full bg-secondary border border-border-muted font-label text-label-sm text-on-secondary" data-design-text-token="label-sm">Unlocks Stream</span>
+        </div>
+        <p id="blueprint-desc" class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Organises your 2-year board &amp; entrance runway across Commerce, Science, or Humanities.
+        </p>
+      </section>
+
+      <!-- Vernier Ruler Scrubber Selector -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between px-1">
+          <span class="font-mono text-mono-sm text-on-surface-muted uppercase tracking-wider" data-design-text-token="mono-sm">Grade Scale</span>
+          <span class="font-mono text-mono-sm text-primary tabular-nums" id="scale-readout" data-design-text-token="mono-sm">IX — XII</span>
+        </div>
+
+        <div class="glass-surface rounded-lg border border-border-subtle p-1.5 grid grid-cols-4 gap-1.5" role="radiogroup" aria-label="Class selection">
+          <button type="button" data-class="9" data-component-id="card-pill" data-component-type="card" data-component-variant="pill" role="radio" aria-checked="false" class="ruler-step rounded-md py-2.5 flex flex-col items-center justify-center gap-0.5 transition duration-state-change ease-state-change hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="step-num font-headline text-title-md headline-gradient tabular-nums" data-design-text-token="title-md">09</span>
+            <span class="step-sub font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">IX</span>
+          </button>
+
+          <button type="button" data-class="10" data-component-id="card-pill" data-component-type="card" data-component-variant="pill" role="radio" aria-checked="false" class="ruler-step rounded-md py-2.5 flex flex-col items-center justify-center gap-0.5 transition duration-state-change ease-state-change hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="step-num font-headline text-title-md headline-gradient tabular-nums" data-design-text-token="title-md">10</span>
+            <span class="step-sub font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">X</span>
+          </button>
+
+          <button type="button" data-class="11" data-component-id="card-pill-selected" data-component-type="card" data-component-variant="pill" role="radio" aria-checked="true" class="ruler-step glass-surface-active border border-primary rounded-md py-2.5 flex flex-col items-center justify-center gap-0.5 transition duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="step-num font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md">11</span>
+            <span class="step-sub font-mono text-mono-sm text-on-secondary" data-design-text-token="mono-sm">XI</span>
+          </button>
+
+          <button type="button" data-class="12" data-component-id="card-pill" data-component-type="card" data-component-variant="pill" role="radio" aria-checked="false" class="ruler-step rounded-md py-2.5 flex flex-col items-center justify-center gap-0.5 transition duration-state-change ease-state-change hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="step-num font-headline text-title-md headline-gradient tabular-nums" data-design-text-token="title-md">12</span>
+            <span class="step-sub font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">XII</span>
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Action Dock -->
+    <footer class="px-page-margin py-gutter-lg bg-gradient-to-t from-black/35 via-black/10 to-transparent sticky bottom-0 z-20">
+      <button id="btn-continue" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="cta-pill w-full min-h-[60px] p-1.5 pl-6 rounded-full font-title text-title-md inline-flex items-center justify-between gap-3 transition duration-state-change ease-state-change hover:opacity-95 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+        <span id="cta-label" data-design-text-token="title-md">Continue with Class 11</span>
+        <span class="cta-action-orb w-[68px] h-[48px] rounded-full inline-flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-[22px]">arrow_forward</span>
+        </span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const order = ['9', '10', '11', '12'];
+      const data = {
+        '9': {
+          angle: 0,
+          stage: 'Foundation',
+          roman: 'Class IX · Core',
+          title: 'Class 9 Blueprint',
+          badge: 'NCERT Core',
+          desc: 'Builds strong fundamentals in Science, Maths & Social Studies with daily focus blocks.'
+        },
+        '10': {
+          angle: 90,
+          stage: 'Board Year',
+          roman: 'Class X · Boards',
+          title: 'Class 10 Blueprint',
+          badge: 'Board Track',
+          desc: 'High-impact board exam prep with chapter-wise PYQs, mock sprints & revision timers.'
+        },
+        '11': {
+          angle: 180,
+          stage: 'Senior sec',
+          roman: 'Class XI · + Stream',
+          title: 'Class 11 Blueprint',
+          badge: 'Unlocks Stream',
+          desc: 'Organises your 2-year board & entrance runway across Commerce, Science, or Humanities.'
+        },
+        '12': {
+          angle: 270,
+          stage: 'Final Year',
+          roman: 'Class XII · + Stream',
+          title: 'Class 12 Blueprint',
+          badge: 'Unlocks Stream',
+          desc: 'Tailored for final boards & CUET/entrance mastery with live peer study rooms.'
+        }
+      };
+
+      let current = '11';
+      const dialSweep = document.getElementById('dial-sweep');
+      const dialStage = document.getElementById('dial-stage');
+      const dialNumber = document.getElementById('dial-number');
+      const dialRoman = document.getElementById('dial-roman');
+      const bpTitle = document.getElementById('blueprint-title');
+      const bpBadge = document.getElementById('blueprint-badge');
+      const bpDesc = document.getElementById('blueprint-desc');
+      const ctaLabel = document.getElementById('cta-label');
+      const steps = document.querySelectorAll('.ruler-step');
+
+      function selectClass(val) {
+        current = val;
+        const item = data[val];
+        dialSweep.style.transform = 'rotate(' + item.angle + 'deg)';
+        dialStage.textContent = item.stage;
+        dialNumber.textContent = val;
+        dialRoman.textContent = item.roman;
+        bpTitle.textContent = item.title;
+        bpBadge.textContent = item.badge;
+        bpDesc.textContent = item.desc;
+        ctaLabel.textContent = 'Continue with Class ' + val;
+
+        steps.forEach((btn) => {
+          const active = btn.getAttribute('data-class') === val;
+          btn.setAttribute('aria-checked', active ? 'true' : 'false');
+          const num = btn.querySelector('.step-num');
+          const sub = btn.querySelector('.step-sub');
+          if (active) {
+            btn.classList.add('glass-surface-active', 'border', 'border-primary');
+            num.classList.remove('headline-gradient');
+            num.classList.add('text-primary');
+            sub.classList.remove('text-on-surface-muted');
+            sub.classList.add('text-on-secondary');
+          } else {
+            btn.classList.remove('glass-surface-active', 'border', 'border-primary');
+            num.classList.remove('text-primary');
+            num.classList.add('headline-gradient');
+            sub.classList.remove('text-on-secondary');
+            sub.classList.add('text-on-surface-muted');
+          }
+        });
+      }
+
+      steps.forEach((btn) => {
+        btn.addEventListener('click', () => selectClass(btn.getAttribute('data-class')));
+      });
+
+      document.getElementById('orbital-dial-btn').addEventListener('click', () => {
+        const nextIdx = (order.indexOf(current) + 1) % order.length;
+        selectClass(order[nextIdx]);
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoXus — Choose Your Stream</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8DEB75',
+        'on-primary': '#050D08',
+        'surface': '#050D08',
+        'on-surface': '#F5F7F4',
+        'surface-elevated': '#07140D',
+        'on-surface-elevated': '#F5F7F4',
+        'surface-card': '#0B1C12',
+        'on-surface-card': '#F5F7F4',
+        'surface-selected': '#122D1D',
+        'on-surface-selected': '#F5F7F4',
+        'secondary': '#17370F',
+        'on-secondary': '#C5EEB4',
+        'on-surface-muted': '#A4AF9C',
+        'on-surface-subtle': '#707A69',
+        'border-subtle': '#193223',
+        'border-muted': '#254833',
+        'emerald-deep': '#033900',
+        'emerald-mid': '#0B6E00',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .apple-emerald-bg {
+      background-color: #020803;
+      background-image:
+        radial-gradient(95% 40% at 50% 0%, rgba(20, 64, 18, 0.22) 0%, transparent 100%),
+        radial-gradient(100% 45% at 50% 100%, rgba(16, 76, 14, 0.36) 0%, rgba(3, 16, 5, 0.85) 68%, #020803 100%);
+    }
+    .glass-surface {
+      background: linear-gradient(145deg, rgba(14, 28, 18, 0.86) 0%, rgba(6, 16, 10, 0.90) 60%, rgba(10, 26, 14, 0.88) 100%);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.05), 0 16px 36px rgba(0, 0, 0, 0.52);
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(141, 235, 117, 0.05) 100%);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.05), 0 16px 36px rgba(0, 0, 0, 0.48);
+    }
+    .glass-card-selected {
+      background: linear-gradient(145deg, rgba(141, 235, 117, 0.24) 0%, rgba(36, 110, 42, 0.34) 60%, rgba(14, 42, 20, 0.52) 100%);
+      backdrop-filter: blur(28px) saturate(170%);
+      -webkit-backdrop-filter: blur(28px) saturate(170%);
+      box-shadow: inset 0 1px 1px rgba(197, 238, 180, 0.45), inset 0 -1px 0 rgba(141, 235, 117, 0.12), 0 16px 36px rgba(0, 0, 0, 0.52);
+    }
+    .headline-gradient {
+      background: linear-gradient(180deg, #FFFFFF 0%, #D4DDD2 65%, #AEB9AC 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .headline-gradient-muted {
+      background: linear-gradient(180deg, #D8E0D6 0%, #98A696 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .cta-pill {
+      background: #FFFFFF;
+      color: #050D08;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .cta-action-orb {
+      background: linear-gradient(180deg, #A3F57A 0%, #64C832 58%, #47A71C 100%);
+      color: #FFFFFF;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65), 0 4px 14px rgba(92, 200, 44, 0.45);
+    }
+    @keyframes fluidGlowA {
+      0% { transform: translate3d(-38%, 6%, 0) scale(0.92); opacity: 0.72; }
+      50% { transform: translate3d(26%, -14%, 0) scale(1.22); opacity: 1; }
+      100% { transform: translate3d(-18%, 2%, 0) scale(1.04); opacity: 0.82; }
+    }
+    @keyframes fluidGlowB {
+      0% { transform: translate3d(34%, -4%, 0) scale(1.12); opacity: 0.68; }
+      50% { transform: translate3d(-30%, -18%, 0) scale(0.94); opacity: 0.96; }
+      100% { transform: translate3d(20%, 8%, 0) scale(1.18); opacity: 0.76; }
+    }
+    .fluid-orb-a {
+      background: radial-gradient(circle at 50% 50%, rgba(128, 240, 72, 0.85) 0%, rgba(56, 180, 34, 0.52) 42%, transparent 72%);
+      animation: fluidGlowA 6.5s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+    .fluid-orb-b {
+      background: radial-gradient(circle at 50% 50%, rgba(92, 224, 54, 0.78) 0%, rgba(28, 138, 24, 0.44) 46%, transparent 74%);
+      animation: fluidGlowB 8.5s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+    @keyframes drawLineOnce {
+      0% { stroke-dashoffset: 100; opacity: 0.35; }
+      10% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes drawLineLoop {
+      0% { stroke-dashoffset: 100; opacity: 0.25; }
+      10% { opacity: 1; }
+      52% { stroke-dashoffset: 0; opacity: 1; }
+      78% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -100; opacity: 0.25; }
+    }
+    @keyframes scienceBubble {
+      0%, 100% { transform: translateY(0) scale(0.85); opacity: 0.65; }
+      50% { transform: translateY(-2.2px) scale(1.15); opacity: 1; }
+    }
+    @keyframes artsPulse {
+      0%, 100% { transform: rotate(-4deg) scale(0.96); }
+      50% { transform: rotate(4deg) scale(1.04); }
+    }
+    .draw-line-once {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: drawLineLoop 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .draw-line-loop-science {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: drawLineLoop 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .draw-line-loop-arts {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: drawLineLoop 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation-delay: 0.4s;
+    }
+    .science-bubble-1 { animation: scienceBubble 2.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .science-bubble-2 { animation: scienceBubble 2.6s ease-in-out infinite 0.7s; transform-box: fill-box; transform-origin: center; }
+    .arts-loop-motion { animation: artsPulse 3.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .vector-glow {
+      filter: drop-shadow(0 0 6px rgba(163, 245, 122, 0.95)) drop-shadow(0 0 14px rgba(141, 235, 117, 0.65));
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] w-full max-w-md mx-auto apple-emerald-bg flex flex-col justify-between relative overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Fluid Animated Green Glow Layer -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden z-0" aria-hidden="true">
+      <div class="fluid-orb-a absolute -bottom-24 left-1/2 -translate-x-1/2 w-[420px] h-[360px] rounded-full blur-2xl"></div>
+      <div class="fluid-orb-b absolute -bottom-16 left-1/2 -translate-x-1/2 w-[340px] h-[300px] rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Minimalist Floating Top Bar -->
+    <header class="pt-gutter-lg pb-gutter-sm px-page-margin flex items-center justify-between gap-gutter-md sticky top-0 z-20 bg-surface/80 backdrop-blur-md">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="w-10 h-10 rounded-full glass-surface border border-border-subtle text-on-surface inline-flex items-center justify-center transition duration-state-change ease-state-change hover:border-border-muted active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </button>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-surface border border-border-subtle">
+        <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+        <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">FoXus</span>
+        <span class="text-border-muted">·</span>
+        <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">03/04</span>
+      </div>
+
+      <span class="w-10" aria-hidden="true"></span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 px-page-margin pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <h1 class="font-headline text-headline-lg-mobile headline-gradient text-balance" data-design-text-token="headline-lg-mobile">
+          Choose <span class="font-normal headline-gradient-muted">your stream</span>
+        </h1>
+        <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+          Your study space will be customised for your subjects.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-gutter-md" role="radiogroup" aria-label="Academic stream">
+        <!-- COMMERCE (Selected state preview) -->
+        <button type="button" data-stream="Commerce" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" role="radio" aria-checked="true" class="stream-card glass-card-selected text-left rounded-lg border border-primary p-gutter-lg flex items-center gap-gutter-lg transition duration-state-change ease-state-change active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="w-12 h-12 rounded-xl bg-surface-elevated/80 border border-primary/60 flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+            <svg class="w-7 h-7 overflow-visible" viewBox="0 0 24 24" fill="none">
+              <!-- Base pure white outline vector -->
+              <g stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <rect x="3.5" y="14" width="3.2" height="6.5" rx="0.9"></rect>
+                <rect x="9.4" y="10.5" width="3.2" height="10" rx="0.9"></rect>
+                <rect x="15.3" y="6.5" width="3.2" height="14" rx="0.9"></rect>
+                <path d="M4 9.5L9.6 5.2L13.2 7.6L19.2 3.2M19.2 3.2H15.8M19.2 3.2V6.6"></path>
+              </g>
+              <!-- Line-drawing fully glowing emerald outline -->
+              <g class="vector-glow">
+                <g stroke="#8DEB75" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.6" style="filter: blur(2.2px);">
+                  <rect x="3.5" y="14" width="3.2" height="6.5" rx="0.9" pathLength="100" class="draw-line-once"></rect>
+                  <rect x="9.4" y="10.5" width="3.2" height="10" rx="0.9" pathLength="100" class="draw-line-once"></rect>
+                  <rect x="15.3" y="6.5" width="3.2" height="14" rx="0.9" pathLength="100" class="draw-line-once"></rect>
+                  <path d="M4 9.5L9.6 5.2L13.2 7.6L19.2 3.2M19.2 3.2H15.8M19.2 3.2V6.6" pathLength="100" class="draw-line-once"></path>
+                </g>
+                <g stroke="#A3F57A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                  <rect x="3.5" y="14" width="3.2" height="6.5" rx="0.9" pathLength="100" class="draw-line-once"></rect>
+                  <rect x="9.4" y="10.5" width="3.2" height="10" rx="0.9" pathLength="100" class="draw-line-once"></rect>
+                  <rect x="15.3" y="6.5" width="3.2" height="14" rx="0.9" pathLength="100" class="draw-line-once"></rect>
+                  <path d="M4 9.5L9.6 5.2L13.2 7.6L19.2 3.2M19.2 3.2H15.8M19.2 3.2V6.6" pathLength="100" class="draw-line-once"></path>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">COMMERCE</h2>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Accountancy, Business Studies, Economics &amp; Applied Math</p>
+          </div>
+          <span class="card-check w-5 h-5 rounded-full bg-primary border border-primary text-on-primary flex items-center justify-center shrink-0 transition-colors duration-state-change" aria-hidden="true">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">check</span>
+          </span>
+        </button>
+
+        <!-- SCIENCE -->
+        <button type="button" data-stream="Science" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" role="radio" aria-checked="false" class="stream-card glass-card text-left rounded-lg border border-border-subtle p-gutter-lg flex items-center gap-gutter-lg transition duration-state-change ease-state-change hover:border-border-muted active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="w-12 h-12 rounded-xl bg-surface-elevated/80 border border-primary/40 flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+            <svg class="w-7 h-7 overflow-visible" viewBox="0 0 24 24" fill="none">
+              <!-- Base pure white outline vector -->
+              <g stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M9 3H15M10 3V8.4L5.2 17.2C4.6 18.3 5.4 19.8 6.7 19.8H17.3C18.6 19.8 19.4 18.3 18.8 17.2L14 8.4V3"></path>
+                <path d="M7.2 14.5H16.8"></path>
+                <circle cx="10.5" cy="12.2" r="1.05" class="science-bubble-1"></circle>
+                <circle cx="13.8" cy="10.6" r="0.85" class="science-bubble-2"></circle>
+              </g>
+              <!-- Line-drawing looping fully glowing emerald outline -->
+              <g class="vector-glow">
+                <g stroke="#8DEB75" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.6" style="filter: blur(2.2px);">
+                  <path d="M9 3H15M10 3V8.4L5.2 17.2C4.6 18.3 5.4 19.8 6.7 19.8H17.3C18.6 19.8 19.4 18.3 18.8 17.2L14 8.4V3" pathLength="100" class="draw-line-loop-science"></path>
+                  <path d="M7.2 14.5H16.8" pathLength="100" class="draw-line-loop-science"></path>
+                  <circle cx="10.5" cy="12.2" r="1.05" pathLength="100" class="science-bubble-1 draw-line-loop-science"></circle>
+                  <circle cx="13.8" cy="10.6" r="0.85" pathLength="100" class="science-bubble-2 draw-line-loop-science"></circle>
+                </g>
+                <g stroke="#A3F57A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                  <path d="M9 3H15M10 3V8.4L5.2 17.2C4.6 18.3 5.4 19.8 6.7 19.8H17.3C18.6 19.8 19.4 18.3 18.8 17.2L14 8.4V3" pathLength="100" class="draw-line-loop-science"></path>
+                  <path d="M7.2 14.5H16.8" pathLength="100" class="draw-line-loop-science"></path>
+                  <circle cx="10.5" cy="12.2" r="1.05" pathLength="100" class="science-bubble-1 draw-line-loop-science"></circle>
+                  <circle cx="13.8" cy="10.6" r="0.85" pathLength="100" class="science-bubble-2 draw-line-loop-science"></circle>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">SCIENCE</h2>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Physics, Chemistry, Mathematics &amp; Biology</p>
+          </div>
+          <span class="card-check w-5 h-5 rounded-full border border-border-muted flex items-center justify-center text-transparent shrink-0 transition-colors duration-state-change" aria-hidden="true">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">check</span>
+          </span>
+        </button>
+
+        <!-- ARTS / HUMANITIES -->
+        <button type="button" data-stream="Arts" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" role="radio" aria-checked="false" class="stream-card glass-card text-left rounded-lg border border-border-subtle p-gutter-lg flex items-center gap-gutter-lg transition duration-state-change ease-state-change hover:border-border-muted active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="w-12 h-12 rounded-xl bg-surface-elevated/80 border border-primary/40 flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+            <svg class="w-7 h-7 arts-loop-motion overflow-visible" viewBox="0 0 24 24" fill="none">
+              <!-- Base pure white outline vector -->
+              <g stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M12 3C7.03 3 3 6.8 3 11.5C3 14.3 4.8 16.5 7.4 16.5C8.5 16.5 9.2 17.2 9.2 18.2C9.2 19.7 10.4 21 12.2 21C17.1 21 21 16.9 21 12C21 7.03 16.97 3 12 3Z"></path>
+                <circle cx="7.5" cy="10.2" r="1.15"></circle>
+                <circle cx="10.5" cy="7.2" r="1.15"></circle>
+                <circle cx="14.5" cy="7.6" r="1.15"></circle>
+                <circle cx="16.8" cy="11.2" r="1.15"></circle>
+                <circle cx="14.2" cy="16.2" r="1.6"></circle>
+              </g>
+              <!-- Line-drawing looping fully glowing emerald outline -->
+              <g class="vector-glow">
+                <g stroke="#8DEB75" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.6" style="filter: blur(2.2px);">
+                  <path d="M12 3C7.03 3 3 6.8 3 11.5C3 14.3 4.8 16.5 7.4 16.5C8.5 16.5 9.2 17.2 9.2 18.2C9.2 19.7 10.4 21 12.2 21C17.1 21 21 16.9 21 12C21 7.03 16.97 3 12 3Z" pathLength="100" class="draw-line-loop-arts"></path>
+                  <circle cx="7.5" cy="10.2" r="1.15" pathLength="100" class="draw-line-loop-arts"></circle>
+                  <circle cx="10.5" cy="7.2" r="1.15" pathLength="100" class="draw-line-loop-arts"></circle>
+                  <circle cx="14.5" cy="7.6" r="1.15" pathLength="100" class="draw-line-loop-arts"></circle>
+                  <circle cx="16.8" cy="11.2" r="1.15" pathLength="100" class="draw-line-loop-arts"></circle>
+                  <circle cx="14.2" cy="16.2" r="1.6" pathLength="100" class="draw-line-loop-arts"></circle>
+                </g>
+                <g stroke="#A3F57A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                  <path d="M12 3C7.03 3 3 6.8 3 11.5C3 14.3 4.8 16.5 7.4 16.5C8.5 16.5 9.2 17.2 9.2 18.2C9.2 19.7 10.4 21 12.2 21C17.1 21 21 16.9 21 12C21 7.03 16.97 3 12 3Z" pathLength="100" class="draw-line-loop-arts"></path>
+                  <circle cx="7.5" cy="10.2" r="1.15" pathLength="100" class="draw-line-loop-arts"></circle>
+                  <circle cx="10.5" cy="7.2" r="1.15" pathLength="100" class="draw-line-loop-arts"></circle>
+                  <circle cx="14.5" cy="7.6" r="1.15" pathLength="100" class="draw-line-loop-arts"></circle>
+                  <circle cx="16.8" cy="11.2" r="1.15" pathLength="100" class="draw-line-loop-arts"></circle>
+                  <circle cx="14.2" cy="16.2" r="1.6" pathLength="100" class="draw-line-loop-arts"></circle>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">ARTS / HUMANITIES</h2>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">History, Political Science, Psychology &amp; Sociology</p>
+          </div>
+          <span class="card-check w-5 h-5 rounded-full border border-border-muted flex items-center justify-center text-transparent shrink-0 transition-colors duration-state-change" aria-hidden="true">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">check</span>
+          </span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Action Dock -->
+    <footer class="px-page-margin py-gutter-lg bg-gradient-to-t from-black/35 via-black/10 to-transparent sticky bottom-0 z-20">
+      <button id="btn-continue" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="cta-pill w-full min-h-[60px] p-1.5 pl-6 rounded-full font-title text-title-md inline-flex items-center justify-between gap-3 transition duration-state-change ease-state-change hover:opacity-95 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+        <span data-design-text-token="title-md">Continue</span>
+        <span class="cta-action-orb w-[68px] h-[48px] rounded-full inline-flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-[22px]">arrow_forward</span>
+        </span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.stream-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const val = card.getAttribute('data-stream');
+          document.querySelectorAll('.stream-card').forEach((c) => {
+            const active = c.getAttribute('data-stream') === val;
+            c.setAttribute('aria-checked', active ? 'true' : 'false');
+            const check = c.querySelector('.card-check');
+            if (active) {
+              c.classList.remove('glass-card', 'border-border-subtle');
+              c.classList.add('glass-card-selected', 'border-primary');
+              check.classList.remove('border-border-muted', 'text-transparent');
+              check.classList.add('bg-primary', 'border-primary', 'text-on-primary');
+            } else {
+              c.classList.remove('glass-card-selected', 'border-primary');
+              c.classList.add('glass-card', 'border-border-subtle');
+              check.classList.remove('bg-primary', 'border-primary', 'text-on-primary');
+              check.classList.add('border-border-muted', 'text-transparent');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

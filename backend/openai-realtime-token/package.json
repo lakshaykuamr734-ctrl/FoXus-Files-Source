@@ -1,0 +1,14 @@
+{
+  "name": "foxus-realtime-voice-token-server",
+  "version": "1.0.0",
+  "description": "Minimal HTTPS backend minting short-lived OpenAI Realtime ephemeral client_secrets for FoXus Android.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "firebase-admin": "^13.2.0"
+  }
+}
